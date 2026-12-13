@@ -1,11 +1,12 @@
 class Solution {
   public:
-    void solve(int i,vector<vector<int>> &adj,vector<int> &ans,vector<int> &vis){
-        vis[i]=1;
-        ans.push_back(i);
-        for(auto it : adj[i]){
+    void solve(int node,vector<int> &ans,vector<int> &vis,vector<vector<int>> &adj){
+        vis[node]=1;
+        ans.push_back(node);
+        
+        for(auto it : adj[node]){
             if(!vis[it]){
-                solve(it,adj,ans,vis);
+                solve(it,ans,vis,adj);
             }
         }
     }
@@ -15,12 +16,7 @@ class Solution {
         int n=adj.size();
         vector<int> ans;
         vector<int> vis(n,0);
-        
-        for(int i=0;i<n;i++){
-            if(!vis[i]){
-                solve(i,adj,ans,vis);
-            }
-        }
+        solve(0,ans,vis,adj);
         
         return ans;
     }
