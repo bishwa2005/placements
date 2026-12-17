@@ -1,41 +1,41 @@
 class Solution {
   public:
-  
-    void dfs(int i,vector<int> &vis,vector<vector<int>> &adj,stack<int> &st){
-        vis[i]=1;
-        for(auto it : adj[i]){
-            if(!vis[it]){
-                dfs(it,vis,adj,st);
-            }
-        }
-        st.push(i);
-    }
-    
-    vector<int> topoSort(int V, vector<vector<int>>& edges) {
+    vector<int> topoSort(vector<vector<int>>& adj) {
         // code here
-        vector<vector<int>> adj(V);
+        int n=adj.size();
         
-        for(auto it : edges){
-            int u = it[0];
-            int v = it[1];
-            adj[u].push_back(v);
-        }
+        vector<int> indegree(n,0);
         
-        vector<int> vis(V,0);
-        stack<int> st;
-        
-        for(int i=0;i<V;i++){
-            if(!vis[i]){
-                dfs(i,vis,adj,st);
+        for(auto it : adj){
+            for(auto i : it){
+                indegree[i]+=1;
             }
         }
         
-        vector<int> ans;
-        while(st.size()){
-            ans.push_back(st.top());
-            st.pop();
+        queue<int> q;
+        
+        for(int i=0;i<n;i++){
+            if(indegree[i]==0){
+                q.push(i);
+            }
         }
         
-        return ans;
+        vector<int> topo;
+        
+        while(q.size()){
+            int node=q.front();
+            q.pop();
+            
+            topo.push_back(node);
+            
+            for(auto it : adj[node]){
+                indegree[it]--;
+                if(indegree[it]==0){
+                    q.push(it);
+                }
+            }
+        }
+        
+        return topo;
     }
 };
